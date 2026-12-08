@@ -1,6 +1,36 @@
-# LinkDigest for Obsidian · 链接转笔记
+# LinkDigest for Obsidian: Douyin, RedNote (Xiaohongshu), Bilibili, YouTube and TikTok links to Markdown notes with transcripts · 抖音 / 小红书 / B站 链接转笔记
 
-[中文](#中文) · [English](#english)
+An Obsidian plugin that turns a **Douyin (抖音), RedNote / Xiaohongshu (小红书), Bilibili (B站), TikTok or YouTube**
+share link into a Markdown note: key points, a **timestamped video transcript** (video to text, 视频转文字), the text
+inside images (OCR), and frontmatter with source, author, date and tags. WeChat articles (公众号), Weibo (微博),
+Kuaishou (快手), Toutiao (今日头条), X and Instagram links work too.
+
+*Published by LinkDigest, the company that runs the reading service this plugin calls. The plugin is MIT; reads use
+LinkDigest credits (new accounts get 5 free credits, a link anyone has already read costs 0).* Website:
+[linkdigest.dev](https://linkdigest.dev/?ref=github-obsidian) · [API docs](https://linkdigest.dev/docs) ·
+[pricing](https://linkdigest.dev/pricing) · MCP server and SDK: [linkdigest-mcp](https://github.com/jcaiagent7143-ui/linkdigest-mcp)
+
+![LinkDigest for Obsidian](assets/social-preview.png)
+
+## Install · 安装
+
+Not yet in Obsidian's community plugin list. Until it is, install it one of two ways:
+
+- **BRAT:** install the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin, run `BRAT: Add a beta plugin for testing`
+  and enter `jcaiagent7143-ui/linkdigest-obsidian`.
+- **By hand:** download `main.js`, `manifest.json` and `styles.css` from the
+  [latest release](https://github.com/jcaiagent7143-ui/linkdigest-obsidian/releases/latest) into
+  `<your vault>/.obsidian/plugins/linkdigest/`, then turn on LinkDigest under Settings → Community plugins.
+
+还没进 Obsidian 社区插件列表，先用 BRAT（输入 `jcaiagent7143-ui/linkdigest-obsidian`），或从 Release 下载 `main.js`、`manifest.json`、`styles.css` 放进 `.obsidian/plugins/linkdigest/`，再在「设置 → 第三方插件」里启用。
+
+| Platform 平台 | What the note holds 笔记内容 |
+|---|---|
+| Douyin 抖音 | timestamped transcript, on-screen text, key points 逐字稿、画面文字、要点 |
+| RedNote / Xiaohongshu 小红书 | every image read (OCR), caption, key points 每张图的文字、正文、要点 |
+| Bilibili B站 | timestamped transcript, key points 逐字稿、要点 |
+| YouTube, TikTok | transcript, key points |
+| 公众号, 微博, 快手, 今日头条, X, Instagram | text, images, transcript where there is video |
 
 ## 中文
 
