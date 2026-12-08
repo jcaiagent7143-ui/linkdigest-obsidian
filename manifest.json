@@ -1,7 +1,7 @@
 {
   "id": "linkdigest",
   "name": "LinkDigest",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.5.0",
   "description": "Turn a Douyin, RedNote (Xiaohongshu), Bilibili, TikTok or YouTube link into a Markdown note with the transcript and key points.",
   "author": "LinkDigest",

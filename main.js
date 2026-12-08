@@ -160,7 +160,10 @@ function buildNote(d, link, opts) {
   });
   if (lines.length) {
     out.push(`## ${t.transcript}`, "");
-    for (const s of lines) out.push(typeof s.start === "number" ? `\`${clock(s.start)}\` ${s.text.trim()}` : s.text.trim());
+    for (const s of lines) {
+      const at = typeof s.t === "number" ? s.t : s.start;
+      out.push(typeof at === "number" ? `\`${clock(at)}\` ${s.text.trim()}` : s.text.trim());
+    }
     out.push("");
   }
   const ocr = ((_e = d.ocr_text) != null ? _e : []).map((x) => x.trim()).filter(Boolean);

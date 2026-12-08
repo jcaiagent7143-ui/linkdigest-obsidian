@@ -1,6 +1,6 @@
 {
   "name": "linkdigest-obsidian",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LinkDigest for Obsidian: a social video or post link to a Markdown note.",
   "main": "main.js",
   "scripts": {

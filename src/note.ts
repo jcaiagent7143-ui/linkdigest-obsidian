@@ -14,7 +14,7 @@ export interface DigestJson {
   duration_seconds?: number | null;
   caption?: string;
   key_points?: string[];
-  transcript?: { start?: number; end?: number; text?: string }[];
+  transcript?: { t?: number; start?: number; end?: number; text?: string }[];
   ocr_text?: string[];
   tags?: string[];
   partial?: { read_seconds: number; duration_seconds: number } | null;
@@ -165,7 +165,10 @@ export function buildNote(d: DigestJson, link: string, opts: { lang: Lang; inclu
   const lines = (d.transcript ?? []).filter((s) => (s.text ?? "").trim());
   if (lines.length) {
     out.push(`## ${t.transcript}`, "");
-    for (const s of lines) out.push(typeof s.start === "number" ? `\`${clock(s.start)}\` ${s.text!.trim()}` : s.text!.trim());
+    for (const s of lines) {
+      const at = typeof s.t === "number" ? s.t : s.start;
+      out.push(typeof at === "number" ? `\`${clock(at)}\` ${s.text!.trim()}` : s.text!.trim());
+    }
     out.push("");
   }
 
