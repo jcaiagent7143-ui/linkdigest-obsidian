@@ -7,8 +7,8 @@ Kuaishou (快手), Toutiao (今日头条), X and Instagram links work too.
 
 *Published by LinkDigest, the company that runs the reading service this plugin calls. The plugin is MIT; reads use
 LinkDigest credits (new accounts get 5 free credits, a link anyone has already read costs 0).* Website:
-[linkdigest.dev](https://linkdigest.dev/?ref=github-obsidian) · [API docs](https://linkdigest.dev/docs) ·
-[pricing](https://linkdigest.dev/pricing) · MCP server and SDK: [linkdigest-mcp](https://github.com/jcaiagent7143-ui/linkdigest-mcp)
+[linkdigest.dev](https://linkdigest.dev/?ref=github-obsidian) · [API docs](https://linkdigest.dev/docs?ref=github-obsidian) ·
+[pricing](https://linkdigest.dev/pricing?ref=github-obsidian) · MCP server and SDK: [linkdigest-mcp](https://github.com/jcaiagent7143-ui/linkdigest-mcp)
 
 ![LinkDigest for Obsidian](assets/social-preview.png)
 
@@ -38,7 +38,7 @@ Not yet in Obsidian's community plugin list. Until it is, install it one of two 
 
 ### 怎么用
 
-1. 在 [linkdigest.dev/app/keys](https://linkdigest.dev/app/keys) 登录并创建 API Key（新账号送 5 积分，不用绑卡）。
+1. 在 [linkdigest.dev/app/keys](https://linkdigest.dev/app/keys?ref=github-obsidian) 登录并创建 API Key（新账号送 5 积分，不用绑卡）。
 2. Obsidian →「设置 → 第三方插件 → LinkDigest」，粘贴 Key。
 3. 在 App 里「分享 → 复制链接」，回到 Obsidian，点左侧的链接图标（或命令面板：`LinkDigest: Paste a link and create a note`）。剪贴板里的链接会自动填好，回车。
 4. 笔记写进 `LinkDigest/` 文件夹（可在设置里改），并自动打开。
@@ -55,7 +55,7 @@ https://www.xiaohongshu.com/discovery/item/6a6bf662000000002402de7e?xsec_token=C
 
 - 别人读过的链接：0 积分。
 - 新链接：图文笔记约 1–3 积分，视频 1 积分 + 每分钟 1 积分。
-- 积分用完：支付宝 ¥9.9 买 50 积分，一次性、不订阅（[价格](https://linkdigest.dev/pricing)）。
+- 积分用完：支付宝 ¥9.9 买 50 积分，一次性、不订阅（[价格](https://linkdigest.dev/pricing?ref=github-obsidian)）。
 
 ### 网络与账号说明
 
@@ -69,7 +69,7 @@ Turn a **Douyin, RedNote (Xiaohongshu), Bilibili, TikTok or YouTube** link (also
 
 ### Use
 
-1. Sign in at [linkdigest.dev/app/keys](https://linkdigest.dev/app/keys) and create an API key (new accounts get 5 free credits, no card).
+1. Sign in at [linkdigest.dev/app/keys](https://linkdigest.dev/app/keys?ref=github-obsidian) and create an API key (new accounts get 5 free credits, no card).
 2. Obsidian → Settings → Community plugins → LinkDigest, paste the key.
 3. In the app, Share → Copy link. In Obsidian, click the link icon in the ribbon (or run `LinkDigest: Paste a link and create a note`). The link on your clipboard is filled in; press Enter.
 4. The note is written to `LinkDigest/` (change it in settings) and opened.
@@ -82,7 +82,7 @@ Try this one first (already read, 0 credits): the RedNote link in the Chinese se
 
 - A link someone already read: 0 credits.
 - A new link: about 1–3 credits for an image post; a video is 1 credit plus 1 per minute.
-- More credits: ¥9.9 by Alipay or $1.50 by card for 50, one-off, no subscription ([pricing](https://linkdigest.dev/pricing)).
+- More credits: ¥9.9 by Alipay or $1.50 by card for 50, one-off, no subscription ([pricing](https://linkdigest.dev/pricing?ref=github-obsidian)).
 
 ### Network use
 
