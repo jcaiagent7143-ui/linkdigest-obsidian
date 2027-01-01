@@ -1,15 +1,16 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "module": "ESNext",
+    "moduleResolution": "bundler",
     "target": "ES2018",
-    "allowJs": false,
-    "noImplicitAny": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
     "strict": true,
-    "moduleResolution": "node",
-    "importHelpers": true,
+    "noUncheckedIndexedAccess": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "isolatedModules": true,
-    "lib": ["DOM", "ES2018", "ES2021.String"]
+    "skipLibCheck": true,
+    "types": []
   },
   "include": ["src/**/*.ts"]
 }

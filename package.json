@@ -1,19 +1,19 @@
 {
   "name": "linkdigest-obsidian",
-  "version": "1.0.1",
-  "description": "LinkDigest for Obsidian: a social video or post link to a Markdown note.",
-  "main": "main.js",
+  "version": "1.1.0",
+  "description": "Douyin, RedNote, Bilibili, YouTube and TikTok links to Obsidian notes with the transcript.",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
-    "dev": "node esbuild.config.mjs"
+    "build": "node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "check": "tsc --noEmit",
+    "test": "node tests/run.mjs"
   },
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^20.11.0",
-    "builtin-modules": "3.3.0",
-    "esbuild": "0.21.5",
-    "obsidian": "1.5.7",
-    "tslib": "2.6.2",
-    "typescript": "5.4.5"
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "5.9.3"
   }
 }

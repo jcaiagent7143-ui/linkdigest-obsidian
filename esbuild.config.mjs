@@ -1,25 +1,22 @@
 import esbuild from "esbuild";
-import process from "process";
-import builtins from "builtin-modules";
 
-const prod = process.argv[2] === "production";
+const production = process.argv[2] === "production";
 
-const context = await esbuild.context({
-  banner: { js: "/* LinkDigest for Obsidian — built from src/ with esbuild. https://linkdigest.dev */" },
+/** One readable file: nothing is minified, so that anybody can compare it with src/. */
+const options = {
+  banner: { js: "/* LinkDigest for Obsidian, built from https://github.com/jcaiagent7143-ui/linkdigest-obsidian */" },
   entryPoints: ["src/main.ts"],
   bundle: true,
-  external: ["obsidian", "electron", "@codemirror/*", "@lezer/*", ...builtins],
+  external: ["obsidian"],
   format: "cjs",
+  platform: "browser",
   target: "es2018",
+  define: { __SITE__: JSON.stringify("https://linkdigest.dev") },
   logLevel: "info",
-  sourcemap: prod ? false : "inline",
+  sourcemap: production ? false : "inline",
   treeShaking: true,
   outfile: "main.js",
-});
+};
 
-if (prod) {
-  await context.rebuild();
-  process.exit(0);
-} else {
-  await context.watch();
-}
+if (production) await esbuild.build(options);
+else await (await esbuild.context(options)).watch();

@@ -1,102 +1,100 @@
-# LinkDigest for Obsidian: Douyin, RedNote (Xiaohongshu), Bilibili, YouTube and TikTok links to Markdown notes with transcripts · 抖音 / 小红书 / B站 链接转笔记
+# LinkDigest for Obsidian: 抖音、小红书、B站、YouTube 链接转笔记（视频转文字） · video links to notes with transcripts
 
-An Obsidian plugin that turns a **Douyin (抖音), RedNote / Xiaohongshu (小红书), Bilibili (B站), TikTok or YouTube**
-share link into a Markdown note: key points, a **timestamped video transcript** (video to text, 视频转文字), the text
-inside images (OCR), and frontmatter with source, author, date and tags. WeChat articles (公众号), Weibo (微博),
-Kuaishou (快手), Toutiao (今日头条), X and Instagram links work too.
+Paste a link from **Douyin (抖音), RedNote / Xiaohongshu (小红书), Bilibili (B站), YouTube or TikTok**. A few moments later the post is a
+note in your vault: what was said with its times, the words on the screen, the text in the pictures, the key points, and where it came from.
+WeChat articles (公众号), Weibo (微博), Kuaishou (快手), X and Instagram work too.
 
-*Published by LinkDigest, the company that runs the reading service this plugin calls. The plugin is MIT; reads use
-LinkDigest credits (new accounts get 5 free credits, a link anyone has already read costs 0).* Website:
-[linkdigest.dev](https://linkdigest.dev/?ref=github-obsidian) · [API docs](https://linkdigest.dev/docs?ref=github-obsidian) ·
-[pricing](https://linkdigest.dev/pricing?ref=github-obsidian) · MCP server and SDK: [linkdigest-mcp](https://github.com/jcaiagent7143-ui/linkdigest-mcp)
+*Published by LinkDigest, the maker of the reading service behind this plugin. The plugin itself is open source (MIT).*
+[linkdigest.dev](https://linkdigest.dev/?ref=github-obsidian) · [pricing](https://linkdigest.dev/pricing?ref=github-obsidian) · [privacy](https://linkdigest.dev/privacy) · [support](https://linkdigest.dev/support)
 
-![LinkDigest for Obsidian](assets/social-preview.png)
-
-## Install · 安装
-
-Not yet in Obsidian's community plugin list. Until it is, install it one of two ways:
-
-- **BRAT:** install the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin, run `BRAT: Add a beta plugin for testing`
-  and enter `jcaiagent7143-ui/linkdigest-obsidian`.
-- **By hand:** download `main.js`, `manifest.json` and `styles.css` from the
-  [latest release](https://github.com/jcaiagent7143-ui/linkdigest-obsidian/releases/latest) into
-  `<your vault>/.obsidian/plugins/linkdigest/`, then turn on LinkDigest under Settings → Community plugins.
-
-还没进 Obsidian 社区插件列表，先用 BRAT（输入 `jcaiagent7143-ui/linkdigest-obsidian`），或从 Release 下载 `main.js`、`manifest.json`、`styles.css` 放进 `.obsidian/plugins/linkdigest/`，再在「设置 → 第三方插件」里启用。
-
-| Platform 平台 | What the note holds 笔记内容 |
-|---|---|
-| Douyin 抖音 | timestamped transcript, on-screen text, key points 逐字稿、画面文字、要点 |
-| RedNote / Xiaohongshu 小红书 | every image read (OCR), caption, key points 每张图的文字、正文、要点 |
-| Bilibili B站 | timestamped transcript, key points 逐字稿、要点 |
-| YouTube, TikTok | transcript, key points |
-| 公众号, 微博, 快手, 今日头条, X, Instagram | text, images, transcript where there is video |
+![一条 B站 视频变成的笔记：要点和逐字稿都带时间 · A note made from a Bilibili video (sample text)](assets/note.png)
 
 ## 中文
 
-把一条 **抖音 / 小红书 / B站 / TikTok / YouTube**（也支持公众号、微博、快手、头条、X、Instagram）链接变成一篇 Markdown 笔记：要点、带时间戳的逐字稿、图片里的文字，外加来源、作者、发布时间、标签的 frontmatter。
+AI 和 Obsidian 都看不到视频里说了什么，LinkDigest 帮你读成文字，写进笔记。
 
 ### 怎么用
 
-1. 在 [linkdigest.dev/app/keys](https://linkdigest.dev/app/keys?ref=github-obsidian) 登录并创建 API Key（新账号送 5 积分，不用绑卡）。
-2. Obsidian →「设置 → 第三方插件 → LinkDigest」，粘贴 Key。
-3. 在 App 里「分享 → 复制链接」，回到 Obsidian，点左侧的链接图标（或命令面板：`LinkDigest: Paste a link and create a note`）。剪贴板里的链接会自动填好，回车。
-4. 笔记写进 `LinkDigest/` 文件夹（可在设置里改），并自动打开。
+1. 在 App 里点「分享」，再点「复制链接」。
+2. 回到 Obsidian，点左侧的链接图标，把整段分享文字粘贴进去，按回车。
+3. 笔记写进 `LinkDigest/` 文件夹（设置里可以改），并自动打开。
 
-也可以选中笔记里的一段分享文字，运行 `LinkDigest: Create a note from the selected link`：会生成新笔记，并把选中的文字换成 `[[笔记名]]`。
+![粘贴分享文字，按「生成笔记」](assets/paste.png)
 
-先试这条（已缓存，0 积分）：
+第一条不用登录，先写进要点。要逐字稿，在笔记末尾按一下「登录，写进这篇笔记」，用邮箱或 Google 登录一次，全文就自动写进同一篇笔记，不扣积分。之后粘贴链接，直接得到全文。
 
-```
-https://www.xiaohongshu.com/discovery/item/6a6bf662000000002402de7e?xsec_token=CBCe01s1uyd2C8uMx6ycYcnEwPV5_31OX1u_I19FCSd54=&xsec_source=app_share
-```
+- **逐字稿带时间。** B站和 YouTube 的时间点一下，就跳到视频的那一秒。
+- **一次多条。** 笔记里选中几段分享文字，右键选「把这些链接变成笔记」，原来的链接换成 `[[笔记名]]`。
+- **长视频可以接着读。** 先读到的部分写进笔记，后面讲什么、接着读在笔记末尾。
+- **不重复。** 同一条链接再贴一次，直接打开已有的笔记。
+- **手机上也能用**，支持中文和英文界面。
 
-### 费用
+想先看看效果，可以贴我们网站上的这条示例（0 积分）：`https://v.douyin.com/VeXgdE_QwTE`
 
-- 别人读过的链接：0 积分。
-- 新链接：图文笔记约 1–3 积分，视频 1 积分 + 每分钟 1 积分。
-- 积分用完：支付宝 ¥9.9 买 50 积分，一次性、不订阅（[价格](https://linkdigest.dev/pricing?ref=github-obsidian)）。
+### 账号和费用
 
-### 网络与账号说明
+- 第一条不用账号。逐字稿需要 LinkDigest 账号，新账号一般会送 5 个免费积分，不用绑卡。
+- 图文 1 积分起；视频 1 积分，再加每分钟 1 积分。整条读完的链接，再打开不扣积分；读不成不扣。
+- 积分用完后要付费才能读新链接：¥36 买 250 积分，或 ¥9.9 买 50 积分。一次性付款，不会自动续费，买的积分不过期。
 
-- 插件只连接 `https://linkdigest.dev/api/v1/digest`，发送你粘贴的链接和你的 API Key，不发送库里的其他内容。
-- 需要 LinkDigest 账号和 API Key；新链接按积分计费（见上）。
-- Key 只保存在本库的插件设置里（`.obsidian/plugins/linkdigest/data.json`）。
+### 联网和隐私
+
+- 插件只连接 `https://linkdigest.dev`：发送你粘贴的链接，登录以后再加上你的 Key。笔记库里的其他内容不会发送。
+- LinkDigest 的服务器读取这条公开内容，把文字发回来。服务端保存什么、保存多久，见[隐私政策](https://linkdigest.dev/zh/privacy)。
+- 插件里没有统计代码，也没有广告。登录和付款在你的浏览器里打开。
+- Key 存在 Obsidian 的本机密钥库里（旧版 App 存在本机的应用数据里），不写进笔记，也不随库同步。
+- 打开「把链接变成笔记」窗口时，插件看一眼剪贴板：里面有链接就先填好，没有就不用。按回车之前什么都不发送，剪贴板也不保存。
 
 ## English
 
-Turn a **Douyin, RedNote (Xiaohongshu), Bilibili, TikTok or YouTube** link (also WeChat articles, Weibo, Kuaishou, Toutiao, X, Instagram) into a Markdown note: key points, a timestamped transcript, the text inside images, and frontmatter with source, author, date and tags.
+Obsidian cannot watch a video. LinkDigest reads it and writes the words into your note.
 
 ### Use
 
-1. Sign in at [linkdigest.dev/app/keys](https://linkdigest.dev/app/keys?ref=github-obsidian) and create an API key (new accounts get 5 free credits, no card).
-2. Obsidian → Settings → Community plugins → LinkDigest, paste the key.
-3. In the app, Share → Copy link. In Obsidian, click the link icon in the ribbon (or run `LinkDigest: Paste a link and create a note`). The link on your clipboard is filled in; press Enter.
-4. The note is written to `LinkDigest/` (change it in settings) and opened.
+1. In the app, press Share, then Copy link.
+2. In Obsidian, click the link icon in the ribbon, paste the whole share text and press Enter.
+3. The note is written to the `LinkDigest/` folder (change it in the settings) and opens.
 
-Or select share text in a note and run `LinkDigest: Create a note from the selected link`: a new note is made and the selection becomes `[[note name]]`.
+![The transcript in the note, with chapters and times (sample text)](assets/transcript.png)
 
-Try this one first (already read, 0 credits): the RedNote link in the Chinese section above.
+The first link needs no account and gives you the key points. For the transcript, press the button at the end of the note and sign in once with
+your email or Google: the whole text goes into the same note for 0 credits. From then on a pasted link gives you the whole text at once.
 
-### Cost
+- **The transcript carries its times.** On Bilibili and YouTube a click on the time opens the video at that second.
+- **Many at once.** Select several shared links in a note, right-click and turn them into notes; each link becomes `[[its note]]`.
+- **Long videos can be read on.** The part that was read is in the note, with what comes next and a button to go on.
+- **No doubles.** The same link opens the note you already have.
+- **Works on phones**, in English and Chinese.
 
-- A link someone already read: 0 credits.
-- A new link: about 1–3 credits for an image post; a video is 1 credit plus 1 per minute.
-- More credits: ¥9.9 by Alipay or $1.50 by card for 50, one-off, no subscription ([pricing](https://linkdigest.dev/pricing?ref=github-obsidian)).
+To see what comes out, paste this example from our site (0 credits): `https://v.douyin.com/VeXgdE_QwTE`
 
-### Network use
+### Account and payment
 
-- The plugin connects only to `https://linkdigest.dev/api/v1/digest`, sending the link you paste and your API key. Nothing else from your vault is sent.
-- It requires a LinkDigest account and API key; new links are paid for in credits (above).
-- The key is stored only in this vault's plugin settings (`.obsidian/plugins/linkdigest/data.json`).
+- The first link needs no account. Transcripts need a LinkDigest account; new accounts usually start with 5 free credits, no card.
+- A picture post costs 1 credit and up; a video 1 credit plus 1 per minute. A link you have read to the end opens again for 0 credits, and a failed read costs nothing.
+- When your credits are used up, new links need a payment: $5 for 250 credits, or $1.50 for 50. Paid once, no subscription, and they never expire.
+
+### Network use and privacy
+
+- The plugin connects to `https://linkdigest.dev` only. It sends the link you paste and, after you sign in, your key. Nothing else in your vault is sent.
+- LinkDigest's server reads the public post and sends the text back. What it keeps and for how long: [privacy policy](https://linkdigest.dev/privacy).
+- No telemetry and no ads in the plugin. Signing in and paying happen in your browser.
+- The key is kept in the app's own secret storage on this device (in local app data on older versions), never in a note and never synced with the vault.
+- When you open the window for a link, the plugin looks at the clipboard and fills in a link if there is one. Nothing is sent before you press Enter, and the clipboard is not stored.
+
+## Install · 安装
+
+- **BRAT:** install [BRAT](https://github.com/TfTHacker/obsidian42-brat), run its command for adding a beta plugin and enter `jcaiagent7143-ui/linkdigest-obsidian`.
+- **By hand · 手动:** put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/jcaiagent7143-ui/linkdigest-obsidian/releases/latest)
+  into `<vault>/.obsidian/plugins/linkdigest/` and turn LinkDigest on under Settings → Community plugins. 把这三个文件放进上面的文件夹，再到「设置 → 第三方插件」里启用。
 
 ## Build
 
 ```
-npm install
-npm run build   # type-checks src/ and writes main.js
+npm ci
+npm run check
+npm test
+npm run build
 ```
 
-Release assets: `main.js`, `manifest.json`, `styles.css`.
-
-MIT licence.
+`src/` holds the source, `tests/` the tests with made-up posts. Problems and wishes: [issues](https://github.com/jcaiagent7143-ui/linkdigest-obsidian/issues) or support@linkdigest.dev.

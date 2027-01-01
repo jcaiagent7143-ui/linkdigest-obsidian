@@ -1,3 +1,55 @@
-.linkdigest-input {
+.linkdigest-box {
   width: 100%;
+  resize: vertical;
+}
+
+.linkdigest-faint {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-top: var(--size-4-2);
+}
+
+.linkdigest-box + .linkdigest-faint {
+  margin-bottom: var(--size-4-4);
+}
+
+.setting-item.linkdigest-buttons {
+  border: 0;
+  padding: var(--size-4-4) 0 0;
+}
+
+.linkdigest-number {
+  font-family: var(--font-monospace);
+  font-size: var(--h2-size);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin: var(--size-4-4) 0;
+}
+
+.linkdigest-pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+}
+
+.linkdigest-later:not(:empty) {
+  margin-top: var(--size-4-3);
+}
+
+.linkdigest-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-3);
+  padding: var(--size-4-4);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background-color: var(--background-secondary);
+}
+
+.linkdigest-card-text {
+  flex: 1 1 16em;
 }
